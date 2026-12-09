@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162352-0813-KlobusChainedMonogamyRealizability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M\\ge3$ be an integer and $\\Delta\\in[0,2]$. Take $4M-2$ real numbers consisting of the four coordinates for each $1\\le i\\le M-1$, namely $x_A^i,y_A^i,x_B^i,y_B^i$, and the two coordinates $x_B^0,y_B^0$, each in $[-1,1]$. Suppose the following inequality holds for every independent choice of $a_i,b_i,c\\in\\{0,1\\}$ in the indicated ranges.\n\n$$\\sum_{i=1}^{M-1}(-1)^{a_i}(x_A^i-y_B^i)+\\sum_{i=1}^{M-2}(-1)^{b_i}(x_B^{i+1}-y_A^i)+(-1)^c(y_A^{M-1}+y_B^0)+x_B^1+x_B^0\\ge\\Delta$$\n\nShow that there is a box $p$ realizing these coordinates. At each setting pair $(A_i,B_j)$, $0\\le i,j<M$, the box gives a probability distribution on outcomes $(a,b,e)\\in\\{-1,+1\\}^3$, with a single setting $E$ for Eve. All one-party and three-party expectations vanish at every setting pair, and $\\langle B_0E\\rangle_{A_i}=t$ has the same value for every $i$. For $1\\le i\\le M-1$, the box realizes\n\n$$x_A^i=\\langle B_iE\\rangle_{A_i},\\quad y_A^i=\\langle B_iE\\rangle_{A_{i+1}},\\quad x_B^i=\\langle A_iE\\rangle_{B_{i-1}},\\quad y_B^i=\\langle A_iE\\rangle_{B_i}$$\n\nThe two remaining coordinates satisfy\n\n$$x_B^0=\\langle A_0E\\rangle_{B_0},\\qquad y_B^0=\\langle A_0E\\rangle_{B_{M-1}}$$\n\nThe box also satisfies\n\n$$R_M(p)=I^M_{AB}(p)+2t=2M+\\Delta,\\qquad I^M_{AB}(p)=\\sum_{k=0}^{M-1}\\bigl(\\langle A_kB_k\\rangle_E+\\langle A_{k+1}B_k\\rangle_E\\bigr)$$",
+          "title": "Kłobus–Oszmaniec–Augusiak–Grudka conjecture on correlator realizability for chained Bell monogamy",
+          "value": "Realizability identifies the domain of the communication-strength minimization $C^M_\\Delta$ in Eq. (44) with the explicitly described polytope of correlators."
+        },
+        "zh": {
+          "statement": "设 $M\\ge3$ 为整数，$\\Delta\\in[0,2]$。给定 $4M-2$ 个实数，其中包括 $1\\le i\\le M-1$ 时的 $x_A^i,y_A^i,x_B^i,y_B^i$，以及 $x_B^0,y_B^0$。每个数都在 $[-1,1]$ 内。假设在所示下标范围内独立选取 $a_i,b_i,c\\in\\{0,1\\}$ 时，下列不等式恒成立。\n\n$$\\sum_{i=1}^{M-1}(-1)^{a_i}(x_A^i-y_B^i)+\\sum_{i=1}^{M-2}(-1)^{b_i}(x_B^{i+1}-y_A^i)+(-1)^c(y_A^{M-1}+y_B^0)+x_B^1+x_B^0\\ge\\Delta$$\n\n证明存在一个概率盒 $p$ 实现这些坐标。在每个测量设置对 $(A_i,B_j)$（$0\\le i,j<M$）下，概率盒给出结果 $(a,b,e)\\in\\{-1,+1\\}^3$ 的联合概率分布。第三方 Eve 只有一个测量设置 $E$。在每个设置对下，所有单方和三方期望值均为零，而且 $\\langle B_0E\\rangle_{A_i}=t$ 对所有 $i$ 都成立。当 $1\\le i\\le M-1$ 时，概率盒实现\n\n$$x_A^i=\\langle B_iE\\rangle_{A_i},\\quad y_A^i=\\langle B_iE\\rangle_{A_{i+1}},\\quad x_B^i=\\langle A_iE\\rangle_{B_{i-1}},\\quad y_B^i=\\langle A_iE\\rangle_{B_i}$$\n\n其余两个坐标满足\n\n$$x_B^0=\\langle A_0E\\rangle_{B_0},\\qquad y_B^0=\\langle A_0E\\rangle_{B_{M-1}}$$\n\n该概率盒还满足\n\n$$R_M(p)=I^M_{AB}(p)+2t=2M+\\Delta,\\qquad I^M_{AB}(p)=\\sum_{k=0}^{M-1}\\bigl(\\langle A_kB_k\\rangle_E+\\langle A_{k+1}B_k\\rangle_E\\bigr)$$",
+          "title": "Kłobus–Oszmaniec–Augusiak–Grudka 链式贝尔单配性关联量可实现性猜想",
+          "value": "可实现性结论把式 (44) 中通信强度 $C^M_\\Delta$ 的最小化域刻画为由显式不等式给出的关联量多面体。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Waldemar Kłobus",
+          "Michał Oszmaniec",
+          "Remigiusz Augusiak",
+          "Andrzej Grudka"
+        ],
+        "locator": "§5, printed and PDF p. 10, the conjecture immediately after Eq. (45). The chain and admissible boxes are defined on pp. 8–9 by Eq. (34) and the paragraph after Eqs. (36)–(38). The coordinates are given by Eqs. (40)–(43), p. 9. The restriction to vanishing one-party and three-party expectations is given in §3, p. 6, around Eq. (23).",
+        "path": "README.md",
+        "prior_credit": "Kłobus, Oszmaniec, Augusiak and Grudka derive the necessary inequalities (45) and conjecture their sufficiency in §5. They treat the two-setting case separately in §4 and Appendix A. The target covers the conjectural range M ≥ 3. TrureTuring proves sufficiency for Eq. (45) for all M ≥ 2 in D5.S3.QuantumBounds.ChainedMonogamySignalingRealizability.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "26f28406de6c62babe261ce1bccd1f3f8d125e18",
+        "sha256": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef"
+      },
+      "state": "preparing",
+      "target_digest": "9be0707f98669fe4e39cbd2cd7e39e50d7ec3e9f253f593f1d5faf7adb86e616"
+    }
+  }
 }
