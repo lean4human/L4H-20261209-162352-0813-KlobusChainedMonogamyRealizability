@@ -24,6 +24,30 @@
           "value": "可实现性结论把式 (44) 中通信强度 $C^M_\\Delta$ 的最小化域刻画为由显式不等式给出的关联量多面体。"
         }
       },
+      "review": {
+        "boundary_cases": "The first count is M equal to three. The closed excess interval includes zero and two. The last shifted Alice setting is A_0 with the outcome reversed.",
+        "correspondence": {
+          "conclusion": "There exists a single valid box with vanishing odd moments and common Bob–Eve correlation at Bob setting zero that realizes every coordinate and gives exactly the specified chain value.",
+          "correspondence": "The finite index windows in Lean match the manuscript's coordinate positions. Alice's closing outcome relabeling negates the final AB term and preserves the BE correlator at the same physical setting.",
+          "definitions": "Sections 1 and 3 supply conditional expectations and the odd-moment class. Section 5 supplies the closed chain, common correlation, excess class and coordinate positions.",
+          "hypotheses": "For every setting count M at least three and every excess in the closed interval from zero to two, the real coordinate vector is bounded by one in absolute value and satisfies every independent sign choice in Eq. (45).",
+          "reviewer": "site-review-AWM58nn6FLzqLvTERHg8MYZQnRVOb6cbZYZ7nT-UA_U",
+          "scope": "The conjectural range is three or more settings. Positive excess entails signaling by Eq. (35), and zero excess is the saturation case included in the definition on p. 9.",
+          "source_statement": "The conjecture immediately following Eq. (45) on PDF p. 10 says that each admissible correlator vector can be realized by a box with R_M equal to 2M plus the excess."
+        },
+        "dependencies": "The target imports Mathlib and defines boxes, expectations, the Bell expression and every target premise locally. The separately archived proof imports the pinned TrureTuring theorem.",
+        "domains": "Alice and Bob each have M settings labeled from zero to M minus one, and Eve has one setting. The outcomes are two-valued. The box and correlators take real values.",
+        "evidence": {
+          "audit_sha256": "72b6d5b4b6ddcca8b4084378c9c9a373cb1891cc28f85eb49db0e38e805167b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "801b0bc6f0101b66aabb2dcdec221d3702f9dad702f3170c53f18500de5a3c73"
+        },
+        "nonvacuity": "For every allowed M and excess, choose xB 0 and xB 1 equal to one and all other listed coordinates zero. The sign expression equals two for every sign pattern and every coordinate bound holds.",
+        "preparer": "site-publication-26f28406de6c62babe261ce1bccd1f3f8d125e18",
+        "reviewer": "site-review-AWM58nn6FLzqLvTERHg8MYZQnRVOb6cbZYZ7nT-UA_U",
+        "source_sha256": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef",
+        "target_digest": "9be0707f98669fe4e39cbd2cd7e39e50d7ec3e9f253f593f1d5faf7adb86e616"
+      },
       "source": {
         "authors": [
           "Waldemar Kłobus",
@@ -37,7 +61,7 @@
         "revision": "26f28406de6c62babe261ce1bccd1f3f8d125e18",
         "sha256": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9be0707f98669fe4e39cbd2cd7e39e50d7ec3e9f253f593f1d5faf7adb86e616"
     }
   }
