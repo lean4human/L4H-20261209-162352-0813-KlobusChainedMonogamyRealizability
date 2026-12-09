@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M\\ge3$ be an integer and $\\Delta\\in[0,2]$. Take $4M-2$ real numbers consisting of the four coordinates for each $1\\le i\\le M-1$, namely $x_A^i,y_A^i,x_B^i,y_B^i$, and the two coordinates $x_B^0,y_B^0$, each in $[-1,1]$.",
+      "id": "parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 3 ≤ M → ∀ Δ : ℝ, 0 ≤ Δ → Δ ≤ 2 → ∀ xA yA xB yB : ℕ → ℝ,\n    ChainedMonogamy.CoordinateBounds M xA yA xB yB → ChainedMonogamy.ElPrat M Δ xA yA xB yB →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $4M-2$ real numbers consisting of the four coordinates for each $1\\le i\\le M-1$, namely $x_A^i,y_A^i,x_B^i,y_B^i$, and the two coordinates $x_B^0,y_B^0$, each in $[-1,1]$.",
+      "id": "coordinate-bounds",
+      "lean_fragment": "def ChainedMonogamy.CoordinateBounds (M : ℕ) (xA yA xB yB : ℕ → ℝ) : Prop :=\n  (∀ i ∈ Icc 1 (M - 1), |xA i| ≤ 1 ∧ |yA i| ≤ 1 ∧ |xB i| ≤ 1 ∧ |yB i| ≤ 1) ∧\n    |xB 0| ≤ 1 ∧ |yB 0| ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the following inequality holds for every independent choice of $a_i,b_i,c\\in\\{0,1\\}$ in the indicated ranges.\n\n$$\\sum_{i=1}^{M-1}(-1)^{a_i}(x_A^i-y_B^i)+\\sum_{i=1}^{M-2}(-1)^{b_i}(x_B^{i+1}-y_A^i)+(-1)^c(y_A^{M-1}+y_B^0)+x_B^1+x_B^0\\ge\\Delta$$",
+      "id": "signed-inequalities",
+      "lean_fragment": "def ChainedMonogamy.ElPrat (M : ℕ) (Δ : ℝ) (xA yA xB yB : ℕ → ℝ) : Prop :=\n  ∀ (a b : ℕ → Fin 2) (c : Fin 2),\n    Δ ≤ ∑ i ∈ Icc 1 (M - 1), (-1 : ℝ) ^ (a i : ℕ) * (xA i - yB i) +\n      ∑ i ∈ Icc 1 (M - 2), (-1 : ℝ) ^ (b i : ℕ) * (xB (i + 1) - yA i) +\n        (-1 : ℝ) ^ (c : ℕ) * (yA (M - 1) + yB 0) + xB 1 + xB 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there is a box $p$ realizing these coordinates. At each setting pair $(A_i,B_j)$, $0\\le i,j<M$, the box gives a probability distribution on outcomes $(a,b,e)\\in\\{-1,+1\\}^3$, with a single setting $E$ for Eve.",
+      "id": "probability-box",
+      "lean_fragment": "/-- The outcomes `false` and `true` represent `-1` and `+1`, respectively. -/\ndef ChainedMonogamy.sign (b : Bool) : ℝ := if b then 1 else -1\n\n/-- At each setting pair `(A_i, B_j)` with `i, j < M`, the function of the outcomes\n`(a, b, e)` is a probability distribution. -/\ndef ChainedMonogamy.IsBox (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) : Prop :=\n  ∀ i < M, ∀ j < M, (∀ a b e, 0 ≤ p i j a b e) ∧ ∑ a, ∑ b, ∑ e, p i j a b e = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All one-party and three-party expectations vanish at every setting pair",
+      "id": "odd-moments",
+      "lean_fragment": "def ChainedMonogamy.OddMomentsVanish (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) : Prop :=\n  ∀ i < M, ∀ j < M,\n    (∑ a, ∑ b, ∑ e, ChainedMonogamy.sign a * p i j a b e = 0) ∧\n    (∑ a, ∑ b, ∑ e, ChainedMonogamy.sign b * p i j a b e = 0) ∧\n    (∑ a, ∑ b, ∑ e, ChainedMonogamy.sign e * p i j a b e = 0) ∧\n    (∑ a, ∑ b, ∑ e,\n      ChainedMonogamy.sign a * ChainedMonogamy.sign b * ChainedMonogamy.sign e * p i j a b e = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subscript on a two-party correlator specifies the third party’s measurement setting. For example, $\\langle A_iE\\rangle_{B_j}=\\sum_{a,b,e}ae\\,p(a,b,e\\mid A_i,B_j)$.",
+      "id": "conditional-correlators",
+      "lean_fragment": "/-- `⟨A_i B_j⟩`. -/\ndef ChainedMonogamy.corrAB (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) (i j : ℕ) : ℝ :=\n  ∑ a, ∑ b, ∑ e, ChainedMonogamy.sign a * ChainedMonogamy.sign b * p i j a b e\n\n/-- `⟨A_i E⟩_{B_j}`. -/\ndef ChainedMonogamy.corrAE (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) (i j : ℕ) : ℝ :=\n  ∑ a, ∑ b, ∑ e, ChainedMonogamy.sign a * ChainedMonogamy.sign e * p i j a b e\n\n/-- `⟨B_j E⟩_{A_i}`. -/\ndef ChainedMonogamy.corrBE (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) (i j : ℕ) : ℝ :=\n  ∑ a, ∑ b, ∑ e, ChainedMonogamy.sign b * ChainedMonogamy.sign e * p i j a b e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\langle B_0E\\rangle_{A_i}=t$ has the same value for every $i$.",
+      "id": "common-correlator",
+      "lean_fragment": "∃ p, ChainedMonogamy.IsBox M p ∧ ChainedMonogamy.OddMomentsVanish M p ∧\n        (∀ i < M, ChainedMonogamy.corrBE p i 0 = ChainedMonogamy.corrBE p 0 0) ∧\n        ChainedMonogamy.chainR M p = 2 * M + Δ ∧ ChainedMonogamy.Realizes M p xA yA xB yB",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$x_A^i=\\langle B_iE\\rangle_{A_i},\\quad y_A^i=\\langle B_iE\\rangle_{A_{i+1}},\\quad x_B^i=\\langle A_iE\\rangle_{B_{i-1}},\\quad y_B^i=\\langle A_iE\\rangle_{B_i}$$\n\nThe two remaining coordinates satisfy\n\n$$x_B^0=\\langle A_0E\\rangle_{B_0},\\qquad y_B^0=\\langle A_0E\\rangle_{B_{M-1}}$$",
+      "id": "coordinates",
+      "lean_fragment": "def ChainedMonogamy.Realizes (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ)\n    (xA yA xB yB : ℕ → ℝ) : Prop :=\n  (∀ i ∈ Icc 1 (M - 1), ChainedMonogamy.corrBE p i i = xA i ∧\n    ChainedMonogamy.corrAE p i (i - 1) = xB i ∧ ChainedMonogamy.corrAE p i i = yB i) ∧\n  (∀ i ∈ Icc 1 (M - 2), ChainedMonogamy.corrBE p (i + 1) i = yA i) ∧\n  ChainedMonogamy.corrBE p 0 (M - 1) = yA (M - 1) ∧\n  ChainedMonogamy.corrAE p 0 0 = xB 0 ∧ ChainedMonogamy.corrAE p 0 (M - 1) = yB 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The convention $A_M=-A_0$ reverses Alice’s outcome. The last Bell term is $-\\langle A_0B_{M-1}\\rangle_E$, and $\\langle B_{M-1}E\\rangle_{A_M}$ equals $\\langle B_{M-1}E\\rangle_{A_0}$.",
+      "id": "closing-setting",
+      "lean_fragment": "def ChainedMonogamy.chainR (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) : ℝ :=\n  ∑ k ∈ range M, ChainedMonogamy.corrAB p k k + ∑ k ∈ range (M - 1), ChainedMonogamy.corrAB p (k + 1) k -\n    ChainedMonogamy.corrAB p 0 (M - 1) + 2 * ChainedMonogamy.corrBE p 0 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The box also satisfies\n\n$$R_M(p)=I^M_{AB}(p)+2t=2M+\\Delta,\\qquad I^M_{AB}(p)=\\sum_{k=0}^{M-1}\\bigl(\\langle A_kB_k\\rangle_E+\\langle A_{k+1}B_k\\rangle_E\\bigr)$$",
+      "id": "chain-value",
+      "lean_fragment": "∃ p, ChainedMonogamy.IsBox M p ∧ ChainedMonogamy.OddMomentsVanish M p ∧\n        (∀ i < M, ChainedMonogamy.corrBE p i 0 = ChainedMonogamy.corrBE p 0 0) ∧\n        ChainedMonogamy.chainR M p = 2 * M + Δ ∧ ChainedMonogamy.Realizes M p xA yA xB yB",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26f28406de6c62babe261ce1bccd1f3f8d125e18",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition captures sufficiency of every sign instance of Eq. (45) for the existence of a box in the prescribed class, for every setting count from three and the full closed excess interval.",
+      "credit": "Waldemar Kłobus, Michał Oszmaniec, Remigiusz Augusiak and Andrzej Grudka derive necessity and state sufficiency as a conjecture in arXiv:1408.1223v2, §5, p. 10. TrureTuring later proves the registered statement through its pinned result.",
+      "motivation": "The explicit correlator polytope supplies the domain for the minimization defining the communication strength in Eq. (44).",
+      "statement": "Let $M\\ge3$ be an integer and $\\Delta\\in[0,2]$. Take $4M-2$ real numbers consisting of the four coordinates for each $1\\le i\\le M-1$, namely $x_A^i,y_A^i,x_B^i,y_B^i$, and the two coordinates $x_B^0,y_B^0$, each in $[-1,1]$. Suppose the following inequality holds for every independent choice of $a_i,b_i,c\\in\\{0,1\\}$ in the indicated ranges.\n\n$$\\sum_{i=1}^{M-1}(-1)^{a_i}(x_A^i-y_B^i)+\\sum_{i=1}^{M-2}(-1)^{b_i}(x_B^{i+1}-y_A^i)+(-1)^c(y_A^{M-1}+y_B^0)+x_B^1+x_B^0\\ge\\Delta$$\n\nShow that there is a box $p$ realizing these coordinates. At each setting pair $(A_i,B_j)$, $0\\le i,j<M$, the box gives a probability distribution on outcomes $(a,b,e)\\in\\{-1,+1\\}^3$, with a single setting $E$ for Eve. All one-party and three-party expectations vanish at every setting pair, and $\\langle B_0E\\rangle_{A_i}=t$ has the same value for every $i$. For $1\\le i\\le M-1$, the box realizes\n\n$$x_A^i=\\langle B_iE\\rangle_{A_i},\\quad y_A^i=\\langle B_iE\\rangle_{A_{i+1}},\\quad x_B^i=\\langle A_iE\\rangle_{B_{i-1}},\\quad y_B^i=\\langle A_iE\\rangle_{B_i}$$\n\nThe two remaining coordinates satisfy\n\n$$x_B^0=\\langle A_0E\\rangle_{B_0},\\qquad y_B^0=\\langle A_0E\\rangle_{B_{M-1}}$$\n\nThe box also satisfies\n\n$$R_M(p)=I^M_{AB}(p)+2t=2M+\\Delta,\\qquad I^M_{AB}(p)=\\sum_{k=0}^{M-1}\\bigl(\\langle A_kB_k\\rangle_E+\\langle A_{k+1}B_k\\rangle_E\\bigr)$$",
+      "title": "Kłobus–Oszmaniec–Augusiak–Grudka conjecture on correlator realizability for chained Bell monogamy"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化了式 (45) 全部符号选择的充分性，覆盖三个及以上测量设置和超额量的整个闭区间。",
+      "credit": "Waldemar Kłobus、Michał Oszmaniec、Remigiusz Augusiak 和 Andrzej Grudka 在 arXiv:1408.1223v2 第 5 节第 10 页导出必要条件并提出充分性猜想。对应的 TrureTuring 形式化解答见固定提交中的 result 声明。",
+      "motivation": "式 (45) 给出的关联量多面体刻画了式 (44) 中通信强度的最小化域。",
+      "statement": "设 $M\\ge3$ 为整数，$\\Delta\\in[0,2]$。给定 $4M-2$ 个实数，其中包括 $1\\le i\\le M-1$ 时的 $x_A^i,y_A^i,x_B^i,y_B^i$，以及 $x_B^0,y_B^0$。每个数都在 $[-1,1]$ 内。假设在所示下标范围内独立选取 $a_i,b_i,c\\in\\{0,1\\}$ 时，下列不等式恒成立。\n\n$$\\sum_{i=1}^{M-1}(-1)^{a_i}(x_A^i-y_B^i)+\\sum_{i=1}^{M-2}(-1)^{b_i}(x_B^{i+1}-y_A^i)+(-1)^c(y_A^{M-1}+y_B^0)+x_B^1+x_B^0\\ge\\Delta$$\n\n证明存在一个概率盒 $p$ 实现这些坐标。在每个测量设置对 $(A_i,B_j)$（$0\\le i,j<M$）下，概率盒给出结果 $(a,b,e)\\in\\{-1,+1\\}^3$ 的联合概率分布。第三方 Eve 只有一个测量设置 $E$。在每个设置对下，所有单方和三方期望值均为零，而且 $\\langle B_0E\\rangle_{A_i}=t$ 对所有 $i$ 都成立。当 $1\\le i\\le M-1$ 时，概率盒实现\n\n$$x_A^i=\\langle B_iE\\rangle_{A_i},\\quad y_A^i=\\langle B_iE\\rangle_{A_{i+1}},\\quad x_B^i=\\langle A_iE\\rangle_{B_{i-1}},\\quad y_B^i=\\langle A_iE\\rangle_{B_i}$$\n\n其余两个坐标满足\n\n$$x_B^0=\\langle A_0E\\rangle_{B_0},\\qquad y_B^0=\\langle A_0E\\rangle_{B_{M-1}}$$\n\n该概率盒还满足\n\n$$R_M(p)=I^M_{AB}(p)+2t=2M+\\Delta,\\qquad I^M_{AB}(p)=\\sum_{k=0}^{M-1}\\bigl(\\langle A_kB_k\\rangle_E+\\langle A_{k+1}B_k\\rangle_E\\bigr)$$",
+      "title": "Kłobus–Oszmaniec–Augusiak–Grudka 链式贝尔单配性关联量可实现性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162352-0813-KlobusChainedMonogamyRealizability",
+  "review_scope": {
+    "boundary_cases": "The first count is M equal to three. The closed excess interval includes zero and two. The last shifted Alice setting is A_0 with the outcome reversed.",
+    "correspondence": {
+      "conclusion": "There exists a single valid box with vanishing odd moments and common Bob–Eve correlation at Bob setting zero that realizes every coordinate and gives exactly the specified chain value.",
+      "correspondence": "The finite index windows in Lean match the manuscript's coordinate positions. Alice's closing outcome relabeling negates the final AB term and preserves the BE correlator at the same physical setting.",
+      "definitions": "Sections 1 and 3 supply conditional expectations and the odd-moment class. Section 5 supplies the closed chain, common correlation, excess class and coordinate positions.",
+      "hypotheses": "For every setting count M at least three and every excess in the closed interval from zero to two, the real coordinate vector is bounded by one in absolute value and satisfies every independent sign choice in Eq. (45).",
+      "reviewer": "site-review-AWM58nn6FLzqLvTERHg8MYZQnRVOb6cbZYZ7nT-UA_U",
+      "scope": "The conjectural range is three or more settings. Positive excess entails signaling by Eq. (35), and zero excess is the saturation case included in the definition on p. 9.",
+      "source_statement": "The conjecture immediately following Eq. (45) on PDF p. 10 says that each admissible correlator vector can be realized by a box with R_M equal to 2M plus the excess."
+    },
+    "dependencies": "The target imports Mathlib and defines boxes, expectations, the Bell expression and every target premise locally. The separately archived proof imports the pinned TrureTuring theorem.",
+    "domains": "Alice and Bob each have M settings labeled from zero to M minus one, and Eve has one setting. The outcomes are two-valued. The box and correlators take real values.",
+    "nonvacuity": "For every allowed M and excess, choose xB 0 and xB 1 equal to one and all other listed coordinates zero. The sign expression equals two for every sign pattern and every coordinate bound holds.",
+    "preparer": "site-publication-26f28406de6c62babe261ce1bccd1f3f8d125e18",
+    "reviewer": "site-review-AWM58nn6FLzqLvTERHg8MYZQnRVOb6cbZYZ7nT-UA_U",
+    "source_sha256": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef",
+    "target_digest": "9be0707f98669fe4e39cbd2cd7e39e50d7ec3e9f253f593f1d5faf7adb86e616"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Waldemar Kłobus",
+      "Michał Oszmaniec",
+      "Remigiusz Augusiak",
+      "Andrzej Grudka"
+    ],
+    "locator": "§5, printed and PDF p. 10, the conjecture immediately after Eq. (45). The chain and admissible boxes are defined on pp. 8–9 by Eq. (34) and the paragraph after Eqs. (36)–(38). The coordinates are given by Eqs. (40)–(43), p. 9. The restriction to vanishing one-party and three-party expectations is given in §3, p. 6, around Eq. (23).",
+    "path": "README.md",
+    "prior_credit": "Kłobus, Oszmaniec, Augusiak and Grudka derive the necessary inequalities (45) and conjecture their sufficiency in §5. They treat the two-setting case separately in §4 and Appendix A. The target covers the conjectural range M ≥ 3. TrureTuring proves sufficiency for Eq. (45) for all M ≥ 2 in D5.S3.QuantumBounds.ChainedMonogamySignalingRealizability.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "26f28406de6c62babe261ce1bccd1f3f8d125e18",
+    "sha256": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef"
+  },
+  "source_digest": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef",
+  "sources": {
+    "README.md": {
+      "sha256": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\n/-- The outcomes `false` and `true` represent `-1` and `+1`, respectively. -/\ndef ChainedMonogamy.sign (b : Bool) : ℝ := if b then 1 else -1\n\n/-- At each setting pair `(A_i, B_j)` with `i, j < M`, the function of the outcomes\n`(a, b, e)` is a probability distribution. -/\ndef ChainedMonogamy.IsBox (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) : Prop :=\n  ∀ i < M, ∀ j < M, (∀ a b e, 0 ≤ p i j a b e) ∧ ∑ a, ∑ b, ∑ e, p i j a b e = 1\n\n/-- The class `𝒫` of the paper: every one-party and three-party expectation value vanishes. -/\ndef ChainedMonogamy.OddMomentsVanish (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) : Prop :=\n  ∀ i < M, ∀ j < M,\n    (∑ a, ∑ b, ∑ e, ChainedMonogamy.sign a * p i j a b e = 0) ∧\n    (∑ a, ∑ b, ∑ e, ChainedMonogamy.sign b * p i j a b e = 0) ∧\n    (∑ a, ∑ b, ∑ e, ChainedMonogamy.sign e * p i j a b e = 0) ∧\n    (∑ a, ∑ b, ∑ e,\n      ChainedMonogamy.sign a * ChainedMonogamy.sign b * ChainedMonogamy.sign e * p i j a b e = 0)\n\n/-- `⟨A_i B_j⟩`. -/\ndef ChainedMonogamy.corrAB (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) (i j : ℕ) : ℝ :=\n  ∑ a, ∑ b, ∑ e, ChainedMonogamy.sign a * ChainedMonogamy.sign b * p i j a b e\n\n/-- `⟨A_i E⟩_{B_j}`. -/\ndef ChainedMonogamy.corrAE (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) (i j : ℕ) : ℝ :=\n  ∑ a, ∑ b, ∑ e, ChainedMonogamy.sign a * ChainedMonogamy.sign e * p i j a b e\n\n/-- `⟨B_j E⟩_{A_i}`. -/\ndef ChainedMonogamy.corrBE (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) (i j : ℕ) : ℝ :=\n  ∑ a, ∑ b, ∑ e, ChainedMonogamy.sign b * ChainedMonogamy.sign e * p i j a b e\n\n/-- `R_M = I^M_{AB} + 2⟨B_0 E⟩` with `I^M_{AB} = Σ_k (⟨A_k B_k⟩ + ⟨A_{k+1} B_k⟩)` and\n`A_M = -A_0`. -/\ndef ChainedMonogamy.chainR (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ) : ℝ :=\n  ∑ k ∈ range M, ChainedMonogamy.corrAB p k k + ∑ k ∈ range (M - 1), ChainedMonogamy.corrAB p (k + 1) k -\n    ChainedMonogamy.corrAB p 0 (M - 1) + 2 * ChainedMonogamy.corrBE p 0 0\n\n/-- The inequalities in Eq. (45), one for each choice of the signs `a_i, b_i, c ∈ {0, 1}`. -/\ndef ChainedMonogamy.ElPrat (M : ℕ) (Δ : ℝ) (xA yA xB yB : ℕ → ℝ) : Prop :=\n  ∀ (a b : ℕ → Fin 2) (c : Fin 2),\n    Δ ≤ ∑ i ∈ Icc 1 (M - 1), (-1 : ℝ) ^ (a i : ℕ) * (xA i - yB i) +\n      ∑ i ∈ Icc 1 (M - 2), (-1 : ℝ) ^ (b i : ℕ) * (xB (i + 1) - yA i) +\n        (-1 : ℝ) ^ (c : ℕ) * (yA (M - 1) + yB 0) + xB 1 + xB 0\n\n/-- The listed coordinates are correlators, so they lie in `[-1, 1]`. -/\ndef ChainedMonogamy.CoordinateBounds (M : ℕ) (xA yA xB yB : ℕ → ℝ) : Prop :=\n  (∀ i ∈ Icc 1 (M - 1), |xA i| ≤ 1 ∧ |yA i| ≤ 1 ∧ |xB i| ≤ 1 ∧ |yB i| ≤ 1) ∧\n    |xB 0| ≤ 1 ∧ |yB 0| ≤ 1\n\n/-- The box realizes the coordinates `x_A^i = ⟨B_i E⟩_{A_i}`, `y_A^i = ⟨B_i E⟩_{A_{i+1}}`,\n`x_B^i = ⟨A_i E⟩_{B_{i-1}}`, `y_B^i = ⟨A_i E⟩_{B_i}`, `x_B^0 = ⟨A_0 E⟩_{B_0}` and\n`y_B^0 = ⟨A_0 E⟩_{B_{M-1}}`, with the setting `A_M = -A_0` read as `A_0`. -/\ndef ChainedMonogamy.Realizes (M : ℕ) (p : ℕ → ℕ → Bool → Bool → Bool → ℝ)\n    (xA yA xB yB : ℕ → ℝ) : Prop :=\n  (∀ i ∈ Icc 1 (M - 1), ChainedMonogamy.corrBE p i i = xA i ∧\n    ChainedMonogamy.corrAE p i (i - 1) = xB i ∧ ChainedMonogamy.corrAE p i i = yB i) ∧\n  (∀ i ∈ Icc 1 (M - 2), ChainedMonogamy.corrBE p (i + 1) i = yA i) ∧\n  ChainedMonogamy.corrBE p 0 (M - 1) = yA (M - 1) ∧\n  ChainedMonogamy.corrAE p 0 0 = xB 0 ∧ ChainedMonogamy.corrAE p 0 (M - 1) = yB 0\n\n/-- The conjecture of Kłobus, Oszmaniec, Augusiak and Grudka (arXiv:1408.1223v2, §5, p. 10).\nEvery bounded coordinate vector satisfying Eq. (45) is realized by a box of the class `𝒫`\nwith a common `⟨B_0 E⟩_{A_i}` and `R_M = 2M + Δ`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 3 ≤ M → ∀ Δ : ℝ, 0 ≤ Δ → Δ ≤ 2 → ∀ xA yA xB yB : ℕ → ℝ,\n    ChainedMonogamy.CoordinateBounds M xA yA xB yB → ChainedMonogamy.ElPrat M Δ xA yA xB yB →\n      ∃ p, ChainedMonogamy.IsBox M p ∧ ChainedMonogamy.OddMomentsVanish M p ∧\n        (∀ i < M, ChainedMonogamy.corrBE p i 0 = ChainedMonogamy.corrBE p 0 0) ∧\n        ChainedMonogamy.chainR M p = 2 * M + Δ ∧ ChainedMonogamy.Realizes M p xA yA xB yB\n",
+    "state": "preparing",
+    "target_digest": "9be0707f98669fe4e39cbd2cd7e39e50d7ec3e9f253f593f1d5faf7adb86e616"
+  },
+  "target_id": "proposition"
+}

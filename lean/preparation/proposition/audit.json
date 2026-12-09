@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The arXiv version includes both endpoints of the excess interval. The first setting count is three, following the separate two-setting treatment.",
+      "clause": "parameters",
+      "conclusion": "For every admissible input vector the conclusion gives one box, which can depend on the count, the excess and the vector.",
+      "definitions": "Natural numbers from three give exactly the positive integer setting counts in the conjectural range. The real inequalities define a closed interval.",
+      "dependencies": "The coordinates use natural-number indices and real values. The frozen proposition restricts those indices through finite intervals.",
+      "hypotheses": "The bounds on the excess and the coordinate premises precede the existential box. The input sequences can be chosen independently.",
+      "nonvacuity": "At every allowed count and excess, set xB 0 and xB 1 to one and set the other listed coordinates to zero. Every sign choice then gives two.",
+      "quantifiers": "The outer binders range over every integer setting count at least three, every real excess, and every indexed coordinate vector.",
+      "scope_and_credit": "Section 5 after Eq. (45) belongs to Kłobus, Oszmaniec, Augusiak and Grudka. Their separate two-setting discussion is in §4 and Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M equal to three, the positive indices are one and two and the total is ten. Both endpoints of each coordinate interval are included.",
+      "clause": "coordinate-bounds",
+      "conclusion": "Every required coordinate is in the range of a sign-product expectation under the resulting probability distribution.",
+      "definitions": "Absolute value at most one is equivalent to membership in the real interval from minus one to one for each listed coordinate.",
+      "dependencies": "CoordinateBounds uses the inclusive natural interval Icc and the ordinary absolute value on the reals.",
+      "hypotheses": "The real interval restriction is a premise alongside the full sign family. Values of the total sequences outside the listed coordinates play no role.",
+      "nonvacuity": "The example with xB 0 and xB 1 equal to one and the remaining listed entries zero meets all these closed coordinate bounds.",
+      "quantifiers": "Four entries are constrained for each integer from one through M minus one. Two further entries use the index zero.",
+      "scope_and_credit": "The paper calls the bounds on two-party correlators trivial just after Eq. (46). Eqs. (40)–(43) specify the relevant positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M equal to three the second sum has exactly one summand. The closing sign is independent of the interior signs for every allowed count.",
+      "clause": "signed-inequalities",
+      "conclusion": "The rightward comparison in the manuscript is written with the excess on the left in Lean. Both require the signed expression to reach the excess.",
+      "definitions": "ElPrat sums xA i minus yB i and xB (i plus one) minus yA i in their separate ranges. The last signed summand adds yA (M minus one) and yB 0.",
+      "dependencies": "The cast from Fin 2 to natural numbers gives exponents zero and one, so each factor is a sign. Icc includes both displayed summation limits.",
+      "hypotheses": "The coordinate vector must satisfy the entire family. The coefficients of xB 1 and xB 0 are both positive and independent of the bits.",
+      "nonvacuity": "Taking xB 0 and xB 1 equal to one and every other listed entry zero gives a left side of two for every sign pattern.",
+      "quantifiers": "Every choice of the M minus one a-bits, the M minus two b-bits and the closing bit is included. Each finite choice extends to total bit sequences.",
+      "scope_and_credit": "Eq. (45) in §5 supplies these inequalities as necessary constraints. The following paragraph attributes their conjectured sufficiency to the paper's four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indices start at zero and end at M minus one. The total function carries arbitrary values outside the physical setting pairs.",
+      "clause": "probability-box",
+      "conclusion": "Each valid setting pair has eight nonnegative probabilities whose total is one. The resulting finite table is a conditional distribution.",
+      "definitions": "Each party's Boolean labels represent the two outcomes minus one and plus one. The box has no additional Eve index because she uses a single setting.",
+      "dependencies": "The target uses finite Boolean summation for normalization and real numbers for the masses.",
+      "hypotheses": "The two input bounds and all sign inequalities are premises to existence. Positivity and normalization are obligations on the witness family.",
+      "nonvacuity": "Uniform mass one eighth demonstrates consistency of the box definition and its odd-moment condition. The chain equality imposes a further substantive requirement.",
+      "quantifiers": "The existential quantifier chooses one family of distributions. Nonnegativity covers all eight outcome triples at each of the M squared setting pairs.",
+      "scope_and_credit": "The setting and outcome convention is introduced in §1 on PDF pp. 2–3. Eqs. (36)–(38) are consequences of joint measurability at these settings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper's global outcome flip changes the sign of odd products and preserves even products at each setting, including the closing setting.",
+      "clause": "odd-moments",
+      "conclusion": "The resulting distribution has zero one-party and three-party expectations for every pair and retains the specified two-party coordinates.",
+      "definitions": "The first three summands use one sign factor for Alice, Bob and Eve in turn. The last uses the product of all three signs.",
+      "dependencies": "The clause depends on the Boolean outcome signs and finite real summations. Joint normalization is stated in the accompanying IsBox clause.",
+      "hypotheses": "The vanishing moments are obligations on the realizing distribution alongside IsBox. They are part of the paper's selected class of boxes.",
+      "nonvacuity": "The uniform distribution has zero odd moments, and symmetrizing a probability table under global sign reversal preserves its two-party products.",
+      "quantifiers": "The four moments are required to vanish at each valid pair of settings. Each is separately summed over all outcome triples.",
+      "scope_and_credit": "Section 3 around Eq. (23) gives the symmetrization and the definition of the class used for the paper's optimization and existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression with subscript E uses the unique Eve setting. Relabeling only Alice's outcome changes products that contain Alice.",
+      "clause": "conditional-correlators",
+      "conclusion": "The definitions let the same two-party observable product vary with the third party's setting, as needed for the realized coordinates.",
+      "definitions": "The AE product uses the Alice and Eve outcome factors while the Bob setting remains fixed. The AB and BE products use their corresponding factors.",
+      "dependencies": "The three Lean definitions use the same outcome encoding and the same table entry p i j a b e with the appropriate pair of factors.",
+      "hypotheses": "The distributions are conditioned on the actual pair of Alice and Bob measurements, with Eve's single setting implicit throughout.",
+      "nonvacuity": "Products of two signs have absolute value one, so nonnegative masses totaling one give a real correlator in the interval from minus one to one.",
+      "quantifiers": "The definitions assign an expectation separately to each setting pair. For each expectation, all three outcome labels are summed.",
+      "scope_and_credit": "Section 1 Eq. (3) writes the AE expectation with this conditioning. Eqs. (40)–(43) then apply the notation to the relevant coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is a valid reference setting because M is at least three. The identity at zero is reflexive and all higher settings are also checked.",
+      "clause": "common-correlator",
+      "conclusion": "The witness has the same Bob–Eve correlation at Bob setting zero for every Alice setting. That common value enters the chain expression with coefficient two.",
+      "definitions": "The common real t in the manuscript is the correlator corrBE p 0 0 in the Lean representation. The Bob index remains zero throughout.",
+      "dependencies": "The identity uses the BE moment of the output probability table. Eve has one setting, so conditioning AB on Eve imposes no additional equality.",
+      "hypotheses": "Setting independence at Bob setting zero is an additional obligation on each output box. The input coordinate vector supplies the other correlators.",
+      "nonvacuity": "Commonality of this correlator is compatible with input-dependent signals on other channels. A uniform box already satisfies commonality itself.",
+      "quantifiers": "The common-value identity holds for every Alice setting below M. The shared value is determined by its value at Alice setting zero.",
+      "scope_and_credit": "The paragraph after Eqs. (36)–(38) on PDF p. 9 assumes the shared value and introduces the classes indexed by the excess.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interior yA equality stops at M minus two and the separate closing equality uses setting zero for A_M. The BE value survives the relabeling.",
+      "clause": "coordinates",
+      "conclusion": "The endpoint AE coordinates are at (0,0) and (0,M minus one). The last yA coordinate is the BE correlator at (0,M minus one).",
+      "definitions": "For positive i, the BE coordinates use settings (i,i) and (i plus one,i), and the AE coordinates use (i,i minus one) and (i,i).",
+      "dependencies": "Realizes calls the conditional AE and BE expectations. The closing convention applies to the setting and the BE product omits the Alice outcome.",
+      "hypotheses": "All listed real inputs must satisfy the hypotheses. The equalities in Realizes assign them to this one table of conditional expectations.",
+      "nonvacuity": "Each pair in the formula denotes a legitimate setting for the stated count. The endpoint and interior formulas cover exactly four times M minus two entries.",
+      "quantifiers": "The four families at indices one through M minus one and the two endpoint entries are all required for the same witness box.",
+      "scope_and_credit": "The four positive-index formulas are in Eq. (40) and both index-zero formulas in Eq. (41). Eqs. (42)–(43) group them by channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shifted positive AB terms run through k equal to M minus two, followed by the explicitly negative closing term at k equal to M minus one.",
+      "clause": "closing-setting",
+      "conclusion": "Lean subtracts the AB correlator at (0,M minus one) and uses the ordinary BE correlator at that pair for the final yA value.",
+      "definitions": "The symbol A_M means measuring A_0 and reversing its outcome. This changes an AB product's sign and leaves the BE product at that setting unchanged.",
+      "dependencies": "The signed closing term is in chainR, and the unsigned closing BE equality is in Realizes. Both read the same pair of measurement settings.",
+      "hypotheses": "The final Alice index is implemented with an in-range physical setting and an outcome relabeling supplied by the paper's chain convention.",
+      "nonvacuity": "The final pair is a valid physical setting for every allowed M, and the output can have a nonzero AB correlation there.",
+      "quantifiers": "The Bell sum includes the final k equal to M minus one term. The last yA entry takes the same Alice setting after the closing relabeling.",
+      "scope_and_credit": "Eq. (34) and the convention opening PDF p. 9 give the closing sign. Eq. (40) places the closing setting in the BE coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive excess Eq. (35) forces signaling. At zero the class defined after Eq. (38) includes saturation. At excess two the algebraic ceilings are attained.",
+      "clause": "chain-value",
+      "conclusion": "The equality is 2M plus the specified excess. The probability bounds imply I at least 2M plus excess minus two, and I at most 2M implies t at least half the excess.",
+      "definitions": "The diagonal has M summands and the shifted positive part has M minus one. The closing negative summand completes the chain and the common BE term is doubled.",
+      "dependencies": "This obligation depends on the definition of chainR, the shared value corrBE p 0 0, and the real inequality bounds supplied by IsBox.",
+      "hypotheses": "Realization at the specified excess is part of the conclusion. Each AB correlator and the common Bob–Eve correlator lies between minus one and one.",
+      "nonvacuity": "The admissible example with xB 0 and xB 1 equal to one works at every excess. The conclusion requires the exact value for every such choice.",
+      "quantifiers": "Every admissible combination of parameters and coordinates gets a box with this exact equality. The same box must satisfy all other conclusions.",
+      "scope_and_credit": "Eq. (34), the class after Eq. (38), and the sentence after Eq. (45) provide the signed chain value and existence claim. TrureTuring supplies the later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "801b0bc6f0101b66aabb2dcdec221d3702f9dad702f3170c53f18500de5a3c73",
+  "repository": "lean4human/L4H-20261209-162352-0813-KlobusChainedMonogamyRealizability",
+  "reviewer_operation": "site-review-AWM58nn6FLzqLvTERHg8MYZQnRVOb6cbZYZ7nT-UA_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target encode the entire sufficiency claim after Eq. (45), including the closed excess interval and every signed inequality, all 4M minus two coordinates, the conditional box and its odd moments, the common Bob–Eve correlator, and the exact chained value. Equations (3), (23), and (34)–(43) fix the conventions used in the claim. At positive excess Eq. (35) entails signaling, and the class definition on p. 9 includes saturation at zero. The two-setting analysis and the channel-capacity questions lie outside this implication.",
+  "source_digest": "2699ceaaa87c7384fce663bd463dbb03d30a226c48574207f28ea35e00cf25ef",
+  "target_id": "proposition"
+}
